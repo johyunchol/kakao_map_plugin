@@ -145,50 +145,28 @@ $_baseStyles
       touch-action: manipulation;
     }
 
-    /* 동동이(MapWalker) 스프라이트. 카카오 공식 샘플(moveRoadview)의 좌표를 그대로 사용합니다.
-       pan 값을 22.5도 단위로 16분할해 m0~m15 클래스를 갈아끼웁니다.
-       angleBack 은 바라보는 방향의 시야각(부채꼴), figure 는 사람 아이콘입니다. */
-    .MapWalker { position: absolute; margin: -26px 0 0 -51px; }
-    .MapWalker .figure {
-      position: absolute; width: 25px; height: 39px; left: 38px; top: -2px;
-      background: url(https://t1.daumcdn.net/localimg/localimages/07/2018/pc/roadview_minimap_wk_2018.png) -298px -114px no-repeat;
+    /* 로드뷰 방향 표시: 외부 이미지 없이 지도 좌표를 중심으로 회전합니다. */
+    .MapWalker {
+      position: relative; width: 56px; height: 56px; pointer-events: none;
     }
-    .MapWalker .angleBack {
-      width: 102px; height: 52px;
-      background: url(https://t1.daumcdn.net/localimg/localimages/07/2018/pc/roadview_minimap_wk_2018.png) -834px -2px no-repeat;
+    .MapWalker .direction {
+      position: absolute; inset: 0; transform-origin: center;
     }
-    .MapWalker.m0 .figure { background-position: -298px -114px; }
-    .MapWalker.m1 .figure { background-position: -335px -114px; }
-    .MapWalker.m2 .figure { background-position: -372px -114px; }
-    .MapWalker.m3 .figure { background-position: -409px -114px; }
-    .MapWalker.m4 .figure { background-position: -446px -114px; }
-    .MapWalker.m5 .figure { background-position: -483px -114px; }
-    .MapWalker.m6 .figure { background-position: -520px -114px; }
-    .MapWalker.m7 .figure { background-position: -557px -114px; }
-    .MapWalker.m8 .figure { background-position: -2px -114px; }
-    .MapWalker.m9 .figure { background-position: -39px -114px; }
-    .MapWalker.m10 .figure { background-position: -76px -114px; }
-    .MapWalker.m11 .figure { background-position: -113px -114px; }
-    .MapWalker.m12 .figure { background-position: -150px -114px; }
-    .MapWalker.m13 .figure { background-position: -187px -114px; }
-    .MapWalker.m14 .figure { background-position: -224px -114px; }
-    .MapWalker.m15 .figure { background-position: -261px -114px; }
-    .MapWalker.m0 .angleBack { background-position: -834px -2px; }
-    .MapWalker.m1 .angleBack { background-position: -938px -2px; }
-    .MapWalker.m2 .angleBack { background-position: -1042px -2px; }
-    .MapWalker.m3 .angleBack { background-position: -1146px -2px; }
-    .MapWalker.m4 .angleBack { background-position: -1250px -2px; }
-    .MapWalker.m5 .angleBack { background-position: -1354px -2px; }
-    .MapWalker.m6 .angleBack { background-position: -1458px -2px; }
-    .MapWalker.m7 .angleBack { background-position: -1562px -2px; }
-    .MapWalker.m8 .angleBack { background-position: -2px -2px; }
-    .MapWalker.m9 .angleBack { background-position: -106px -2px; }
-    .MapWalker.m10 .angleBack { background-position: -210px -2px; }
-    .MapWalker.m11 .angleBack { background-position: -314px -2px; }
-    .MapWalker.m12 .angleBack { background-position: -418px -2px; }
-    .MapWalker.m13 .angleBack { background-position: -522px -2px; }
-    .MapWalker.m14 .angleBack { background-position: -626px -2px; }
-    .MapWalker.m15 .angleBack { background-position: -730px -2px; }
+    .MapWalker .direction::before {
+      content: ''; position: absolute; left: 10px; top: 2px;
+      border-left: 18px solid transparent; border-right: 18px solid transparent;
+      border-top: 26px solid rgba(0, 100, 220, 0.4);
+    }
+    .MapWalker .direction::after {
+      content: ''; position: absolute; left: 21px; top: 7px;
+      border-left: 7px solid transparent; border-right: 7px solid transparent;
+      border-bottom: 12px solid #005dbc;
+    }
+    .MapWalker .position {
+      position: absolute; left: 22px; top: 22px; width: 12px; height: 12px;
+      box-sizing: border-box; border: 2px solid #fff; border-radius: 50%;
+      background: #005dbc; box-shadow: 0 0 2px #333;
+    }
 $themeCss
   </style>
 $_baseScript

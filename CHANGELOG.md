@@ -1,3 +1,7 @@
+## 1.0.1
+
+* Replace the combined map/Roadview MapWalker sprite with a self-contained direction marker. It no longer makes a request to the legacy Kakao Maps CDN. The `useMapWalker` option remains unchanged.
+
 ## 1.0.0
 
 Korean translation of this entry: [CHANGELOG_KO.md](CHANGELOG_KO.md)

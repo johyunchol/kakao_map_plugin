@@ -2,8 +2,8 @@ import '../../model/lat_lng.dart';
 
 /// 지도와 로드뷰를 한 문서 안에서 연동하는 스크립트를 제공합니다.
 ///
-/// `#map` 과 `#roadview` 두 div 의 표시 모드를 바꾸고, 지도 클릭이나 동동이
-/// 드래그로 로드뷰 위치를 옮기는 기능을 담당합니다.
+/// `#map` 과 `#roadview` 두 div 의 표시 모드를 바꾸고, 지도 클릭으로
+/// 로드뷰 위치를 옮기는 기능을 담당합니다.
 class JsRoadviewLink {
   /// 지도-로드뷰 연동 스크립트를 반환합니다.
   static String getScript({
@@ -114,34 +114,32 @@ class JsRoadviewLink {
         onMapCreated.postMessage(JSON.stringify({ ready: true }));
     }
 
-    /**
-     * 동동이(MapWalker)를 만듭니다.
-     * 지도 위에서 드래그해 로드뷰 위치를 옮길 수 있는 커스텀 오버레이입니다.
-     */
+    /** 지도 위에 로드뷰 위치와 방향을 표시하는 커스텀 오버레이입니다. */
     function createMapWalker(position) {
-        // 공식 샘플과 같은 구조: 시야각(angleBack) 위에 사람 아이콘(figure)을 올립니다.
         const content = document.createElement('div');
-        content.className = 'MapWalker m0';
-        const angleBack = document.createElement('div');
-        angleBack.className = 'angleBack';
-        const figure = document.createElement('div');
-        figure.className = 'figure';
-        content.appendChild(angleBack);
-        content.appendChild(figure);
+        content.className = 'MapWalker';
+        const direction = document.createElement('div');
+        direction.className = 'direction';
+        const point = document.createElement('div');
+        point.className = 'position';
+        content.appendChild(direction);
+        content.appendChild(point);
 
         const walker = new kakao.maps.CustomOverlay({
             position: position,
             content: content,
-            yAnchor: 1
+            xAnchor: 0.5,
+            yAnchor: 0.5
         });
         walker.setMap(map);
 
         walker.setAngle = function (angle) {
-            // pan(0~360)을 22.5도 단위 16분할로 바꿔 스프라이트를 교체합니다.
-            const threshold = 22.5;
-            let index = Math.floor((angle + threshold / 2) % 360 / threshold);
-            if (index < 0) index += 16;
-            content.className = 'MapWalker m' + index;
+            if (!Number.isFinite(angle)) return;
+            // 북쪽 기준 시계 방향 pan을 가장 가까운 22.5도 방향으로 맞춥니다.
+            const step = 22.5;
+            const pan = ((angle % 360) + 360) % 360;
+            const heading = (Math.round(pan / step) % 16) * step;
+            direction.style.transform = 'rotate(' + heading + 'deg)';
         };
 
         mapWalker = walker;
