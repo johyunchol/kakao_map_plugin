@@ -38,7 +38,7 @@ android {
     }
 
     defaultConfig {
-        minSdk = 24
+        minSdk = 21
     }
 
     namespace 'kr.co.kkensu.kakao_map_plugin'

@@ -1,5 +1,8 @@
-## 1.0.1
+## 1.1.0
 
+* iOS에서 CocoaPods와 Swift Package Manager를 지원합니다. 플러그인의 최소 배포 대상은 iOS 13입니다.
+* 외부 Kotlin Gradle Plugin을 사용하는 AGP 9 앱을 지원합니다. 플러그인은 호환되는 Flutter·WebView 조합에서 Android API 21을 유지하며, 예제 앱에는 API 24 이상이 필요합니다.
+* 최소 Flutter 버전을 3.27.0으로, Dart 버전을 3.6.0으로 설정했습니다.
 * 지도·로드뷰 결합 화면에서 외부 스프라이트 없이 방향 표시를 그립니다. 기존 CDN 이미지 요청을 제거했고 `useMapWalker` 옵션은 그대로 유지합니다.
 
 # 변경 이력 (한국어)

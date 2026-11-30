@@ -12,7 +12,9 @@ Android and iOS run through `webview_flutter`, and Web runs through an iframe. M
 
 |             | Android        | iOS  | Web                                                    |
 |-------------|----------------|------|--------------------------------------------------------|
-| **Support** | SDK 24+ | iOS 13.0+ | Supported (site domain registration required, see below) |
+| **Support** | SDK 21+ | iOS 13.0+ | Supported (site domain registration required, see below) |
+
+Requires Flutter 3.27.0 and Dart 3.6.0 or later. Apps targeting Android API 21–23 need Flutter and WebView versions that support API 21. The API 21 APK build was verified with Flutter 3.27.4 and `webview_flutter_android` 4.10.0. The current example requires API 24 or later.
 
 ---
 
@@ -51,6 +53,13 @@ void main() {
 
 ### Android
 
+On AGP 9, this plugin uses the external Kotlin Gradle Plugin. Apply these settings in the host app’s `android/gradle.properties`.
+
+```properties
+android.builtInKotlin=false
+android.newDsl=false
+```
+
 Declare the INTERNET permission and set `usesCleartextTraffic="true"` in AndroidManifest.xml
 
 ``` xml
@@ -66,6 +75,8 @@ Declare the INTERNET permission and set `usesCleartextTraffic="true"` in Android
 ```
 
 ### iOS
+
+The plugin supports CocoaPods and Swift Package Manager (SPM). Simulator builds of apps using the plugin through SPM were verified on Flutter 3.27.4 and 3.47.9. The plugin deployment target is iOS 13 and the example targets iOS 15.
 
 Set NSAppTransportSecurity and io.flutter.embedded_views_preview in Info.plist
 

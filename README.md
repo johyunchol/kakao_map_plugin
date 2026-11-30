@@ -12,7 +12,9 @@ Android, iOS 는 `webview_flutter` 로, Web 은 iframe 으로 동작합니다. �
 
 |             | Android        | iOS  | Web                          |
 |-------------|----------------|------|------------------------------|
-| **Support** | SDK 24+ | iOS 13.0+ | 지원 (사이트 도메인 등록 필요, 아래 참고) |
+| **Support** | SDK 21+ | iOS 13.0+ | 지원 (사이트 도메인 등록 필요, 아래 참고) |
+
+Flutter 3.27.0 및 Dart 3.6.0 이상이 필요합니다. Android API 21~23을 대상으로 하는 앱은 API 21을 지원하는 Flutter 및 WebView 조합을 사용하세요. Flutter 3.27.4와 `webview_flutter_android` 4.10.0으로 API 21 APK 빌드를 확인했습니다. 최신 예제는 API 24 이상을 대상으로 합니다.
 
 ---
 
@@ -51,6 +53,13 @@ void main() {
 
 ### Android
 
+AGP 9에서 이 플러그인은 외부 Kotlin Gradle Plugin을 사용합니다. 호스트 앱의 `android/gradle.properties`에 다음 설정을 적용하세요.
+
+```properties
+android.builtInKotlin=false
+android.newDsl=false
+```
+
 AndroidManifest.xml 에 INTERNET 권한 및 usesCleartextTraffic="true" 설정
 
 ``` xml
@@ -66,6 +75,8 @@ AndroidManifest.xml 에 INTERNET 권한 및 usesCleartextTraffic="true" 설정
 ```
 
 ### iOS
+
+CocoaPods와 Swift Package Manager(SPM)를 지원합니다. Flutter 3.27.4와 3.47.9에서 SPM으로 플러그인을 사용하는 앱의 시뮬레이터 빌드를 확인했습니다. 플러그인의 최소 배포 대상은 iOS 13이고 예제 앱은 iOS 15입니다.
 
 Info.plist 에 NSAppTransportSecurity 권한 및 io.flutter.embedded_views_preview 설정
 

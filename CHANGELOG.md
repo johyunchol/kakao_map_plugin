@@ -1,5 +1,8 @@
-## 1.0.1
+## 1.1.0
 
+* Add iOS Swift Package Manager support alongside CocoaPods. The plugin deployment target is iOS 13.
+* Support Android Gradle Plugin 9 with the external Kotlin Gradle Plugin. The plugin retains Android API 21 support with compatible Flutter and WebView versions. The example targets API 24 and later.
+* Set the minimum Flutter and Dart versions to 3.27.0 and 3.6.0.
 * Replace the combined map/Roadview MapWalker sprite with a self-contained direction marker. It no longer makes a request to the legacy Kakao Maps CDN. The `useMapWalker` option remains unchanged.
 
 ## 1.0.0
